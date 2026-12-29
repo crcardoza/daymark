@@ -21,6 +21,7 @@ const { chromium } = require("playwright-core");
     );
     assert.equal(response.status(), 200);
     assert.equal(await page.title(), "Daymark");
+    await page.getByText("Task",{exact:true}).first().waitFor();
     await fill("task", "Read book");
     await click("Add task");
     await click("Done");
